@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>CreatorKit AI - Create Smarter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f8fafc;font-family:Arial,sans-serif}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263047}
+.logo{font-size:22px;font-weight:800;color:#a78bfa}
+.logo span{color:white}
+.tag{font-size:11px;background:#252044;color:#c4b5fd;padding:7px 10px;border-radius:20px}
+.hero{text-align:center;padding:55px 20px 30px}
+.hero h1{font-size:38px;margin:12px 0}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#aab4c8;line-height:1.6;font-size:14px;max-width:440px;margin:auto}
+.section{padding:20px;max-width:750px;margin:auto}
+.section h2{font-size:21px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tool{background:#151d32;border:1px solid #29334d;padding:17px;border-radius:14px;cursor:pointer}
+.tool.active{border:1px solid #a78bfa;background:#211b3d}
+.tool .emoji{font-size:27px}
+.tool h3{font-size:14px;margin:12px 0 5px}
+.tool p{font-size:11px;color:#aab4c8;margin:0;line-height:1.5}
+.panel{background:#151d32;border:1px solid #29334d;padding:19px;border-radius:16px;margin-top:22px}
+label{display:block;font-size:13px;margin:15px 0 8px;color:#dbe2f0}
+input,select,textarea{width:100%;padding:13px;background:#0b1020;border:1px solid #35415c;border-radius:9px;color:white;font-size:14px}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:9px;padding:14px;font-weight:bold;cursor:pointer}
+.generate{background:#8b5cf6;color:white;width:100%;margin-top:18px}
+.copy{background:#29334d;color:white;width:100%;margin-top:10px}
+#output{display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1020;padding:14px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:15px}
+.note{font-size:11px;color:#9ca3af;line-height:1.6}
+footer{text-align:center;padding:35px 15px;color:#8993a9;font-size:12px}
+@media(min-width:600px){.hero h1{font-size:52px}.tools{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CreatorKit<span> AI</span> ✦</div>
+ <div class="tag">YOUR CREATIVE PARTNER</div>
+</header>
+
+<section class="hero">
+ <div class="tag">✦ CREATE SMARTER WITH AI</div>
+ <h1>Turn Ideas Into <span>Content.</span></h1>
+ <p>Your creative workspace for YouTube, Instagram, TikTok and online businesses. Create better content with simple AI-powered prompts.</p>
+</section>
+
+<main class="section">
+ <h2>✦ Choose Your Tool</h2>
+ <div class="tools">
+  <div class="tool active" data-tool="script" onclick="choose(this)">
+   <div class="emoji">🎬</div><h3>YouTube Script</h3><p>Create engaging video scripts.</p>
+  </div>
+  <div class="tool" data-tool="caption" onclick="choose(this)">
+   <div class="emoji">📱</div><h3>Social Captions</h3><p>Write attractive social posts.</p>
+  </div>
+  <div class="tool" data-tool="hashtags" onclick="choose(this)">
+   <div class="emoji">#️⃣</div><h3>Hashtag Assistant</h3><p>Find relevant hashtags.</p>
+  </div>
+  <div class="tool" data-tool="product" onclick="choose(this)">
+   <div class="emoji">🛍️</div><h3>Product Description</h3><p>Present products professionally.</p>
+  </div>
+  <div class="tool" data-tool="ideas" onclick="choose(this)">
+   <div class="emoji">💡</div><h3>Viral Ideas</h3><p>Discover interesting content ideas.</p>
+  </div>
+  <div class="tool" data-tool="translate" onclick="choose(this)">
+   <div class="emoji">🌍</div><h3>Language Rewriter</h3><p>Translate and rewrite content.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2 id="toolTitle">🎬 YouTube Script Generator</h2>
+  <p class="note">Enter your topic and customize your content.</p>
+
+  <label for="topic">Your topic or product</label>
+  <input id="topic" placeholder="Example: 5 Japanese money saving tricks">
+
+  <label for="platform">Platform</label>
+  <select id="platform">
+   <option>YouTube</option>
+   <option>Instagram</option>
+   <option>TikTok</option>
+   <option>Online Store</option>
+  </select>
+
+  <label for="language">Language</label>
+  <select id="language">
+   <option>English</option>
+   <option>Urdu</option>
+   <option>Hindi</option>
+  </select>
+
+  <label for="style">Content style</label>
+  <select id="style">
+   <option>Engaging and professional</option>
+   <option>Funny and entertaining</option>
+   <option>Educational</option>
+   <option>Emotional storytelling</option>
+   <option>Short and simple</option>
+  </select>
+
+  <button class="generate" onclick="generate()">Generate AI Prompt ✨</button>
+
+  <div id="output"></div>
+  <button id="copy" class="copy" style="display:none" onclick="copyText()">Copy Prompt 📋</button>
+  <p class="note">This starter version generates ready-to-use prompts. Paste them into your preferred AI assistant to get content.</p>
+ </div>
+</main>
+
+<footer>
+ <div class="logo">CreatorKit AI ✦</div>
+<p>Made for creators. Built for possibilities.</p>
+<p>© 2026 CreatorKit AI. All rights reserved.</p>
+</footer>
+
+<script>
+let selected="script";
+
+const names={
+ script:"🎬 YouTube Script Generator",
+ caption:"📱 Social Caption Generator",
+ hashtags:"#️⃣ Hashtag Assistant",
+ product:"🛍️ Product Description Generator",
+ ideas:"💡 Viral Content Ideas",
+ translate:"🌍 Language Rewriter"
+};
+
+function choose(el){
+ document.querySelectorAll(".tool").forEach(t=>t.classList.remove("active"));
+ el.classList.add("active");
+ selected=el.dataset.tool;
+ document.getElementById("toolTitle").textContent=names[selected];
+ document.getElementById("output").style.display="none";
+ document.getElementById("copy").style.display="none";
+}
+
+function generate(){
+ const topic=document.getElementById("topic").value.trim();
+ if(!topic){alert("Please enter your topic first!");return;}
+
+ const platform=document.getElementById("platform").value;
+ const language=document.getElementById("language").value;
+ const style=document.getElementById("style").value;
+
+ const instructions={
+ script:"Write a complete engaging video script with a powerful opening hook, interesting storytelling, main points and a strong ending.",
+ caption:"Write 5 attractive social media captions with engaging opening lines and a clear call to action.",
+ hashtags:"Suggest relevant and niche-specific hashtags. Group them by broad, medium and specific topics. Do not promise virality.",
+ product:"Write a persuasive and professional product description with key benefits, features and a clear call to action. Do not invent product specifications.",
+ ideas:"Generate 10 original content ideas with catchy titles, hooks and a short explanation of each idea. Do not guarantee viral performance.",
+ translate:"Rewrite or translate the supplied topic into natural, fluent language. Preserve its meaning and make it easy to understand."
+ };
+
+ const prompt=`Act as an expert content creator and marketing strategist.
+
+Topic: ${topic}
+Platform: ${platform}
+Language: ${language}
+Style: ${style}
+
+Task: ${instructions[selected]}
+
+Requirements:
+- Make the content original and useful.
+- Understand the target audience.
+- Use clear and natural language.
+- Avoid misleading claims.
+- Format the result professionally.`;
+
+ const output=document.getElementById("output");
+ output.textContent=prompt;
+ output.style.display="block";
+ document.getElementById("copy").style.display="block";
+}
+
+function copyText(){
+ const text=document.getElementById("output").textContent;
+ if(navigator.clipboard && navigator.clipboard.writeText){
+ navigator.clipboard.writeText(text).then(()=>alert("Prompt copied!")).catch(()=>alert("Please select and copy the prompt."));
+ }else{
+ alert("Please select and copy the prompt.");
+ }
+}
+</script>
+</body>
+</html>
