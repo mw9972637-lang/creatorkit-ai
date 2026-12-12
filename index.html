@@ -139,7 +139,8 @@ function choose(el){
  document.getElementById("copy").style.display="none";
 }
 
-function generate(){
+
+async function generate(){
  const topic=document.getElementById("topic").value.trim();
  if(!topic){alert("Please enter your topic first!");return;}
 
@@ -148,15 +149,15 @@ function generate(){
  const style=document.getElementById("style").value;
 
  const instructions={
- script:"Write a complete engaging video script with a powerful opening hook, interesting storytelling, main points and a strong ending.",
- caption:"Write 5 attractive social media captions with engaging opening lines and a clear call to action.",
- hashtags:"Suggest relevant and niche-specific hashtags. Group them by broad, medium and specific topics. Do not promise virality.",
- product:"Write a persuasive and professional product description with key benefits, features and a clear call to action. Do not invent product specifications.",
- ideas:"Generate 10 original content ideas with catchy titles, hooks and a short explanation of each idea. Do not guarantee viral performance.",
- translate:"Rewrite or translate the supplied topic into natural, fluent language. Preserve its meaning and make it easy to understand."
+ script:"Write a complete engaging video script with a powerful hook, storytelling, main points and a strong ending.",
+ caption:"Write 5 attractive social media captions with engaging opening lines and a call to action.",
+ hashtags:"Suggest relevant hashtags grouped by broad, medium and specific topics.",
+ product:"Write a professional product description with benefits and a call to action. Do not invent specifications.",
+ ideas:"Generate 10 original content ideas with catchy titles and hooks. Do not guarantee virality.",
+ translate:"Rewrite or translate the topic into natural, fluent language while preserving its meaning."
  };
 
- const prompt=`Act as an expert content creator and marketing strategist.
+ const prompt=`Act as an expert content creator.
 
 Topic: ${topic}
 Platform: ${platform}
@@ -165,18 +166,37 @@ Style: ${style}
 
 Task: ${instructions[selected]}
 
-Requirements:
-- Make the content original and useful.
-- Understand the target audience.
-- Use clear and natural language.
-- Avoid misleading claims.
-- Format the result professionally.`;
+Make the result original, useful, clear and professionally formatted.`;
 
  const output=document.getElementById("output");
- output.textContent=prompt;
+ const button=document.querySelector(".generate");
+
+ output.textContent="Generating with AI... Please wait.";
  output.style.display="block";
- document.getElementById("copy").style.display="block";
+ button.disabled=true;
+
+ try{
+   const response=await fetch("/api/generate",{
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({prompt})
+   });
+
+   const data=await response.json();
+
+   if(!response.ok) throw new Error(data.error || "AI request failed.");
+
+   output.textContent=data.result || "No result received.";
+   document.getElementById("copy").style.display="block";
+
+ }catch(error){
+   output.textContent="Error: "+error.message;
+   document.getElementById("copy").style.display="none";
+ }finally{
+   button.disabled=false;
+ }
 }
+
 
 function copyText(){
  const text=document.getElementById("output").textContent;
